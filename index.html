@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Durgesh E Seva Kendra – All Government, Online & Digital Services Under One Roof in Ambad, Nashik. Aadhaar, PAN, Passport, Certificates, Tickets & more.">
+<meta name="keywords" content="e seva kendra, digital services, government services, Ambad Nashik, Aadhaar, PAN Card, Passport, Certificates">
+<meta name="author" content="Durgesh E Seva Kendra">
+<title>Durgesh E Seva Kendra | Digital & Government Services – Ambad, Nashik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root {
+  --navy:    #0a1628;
+  --blue:    #1a3a6e;
+  --azure:   #1e6bff;
+  --sky:     #4da6ff;
+  --gold:    #d4a017;
+  --gold-lt: #f0c040;
+  --white:   #ffffff;
+  --off:     #f4f7ff;
+  --text:    #1a2540;
+  --muted:   #5a6882;
+  --glass:   rgba(255,255,255,0.08);
+  --glass-b: rgba(255,255,255,0.18);
+  --radius:  16px;
+  --shadow:  0 8px 40px rgba(10,22,40,0.18);
+  --transition: 0.35s cubic-bezier(.4,0,.2,1);
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Outfit',sans-serif;color:var(--text);background:var(--off);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+
+/* ============================================================
+   LOADER
+   ============================================================ */
+#loader{position:fixed;inset:0;background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .6s,visibility .6s}
+#loader.hide{opacity:0;visibility:hidden}
+.loader-logo{font-size:2rem;font-weight:800;color:var(--white);letter-spacing:2px;margin-bottom:24px}
+.loader-logo span{color:var(--gold)}
+.loader-bar{width:220px;height:4px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden}
+.loader-fill{height:100%;width:0;background:linear-gradient(90deg,var(--azure),var(--gold));border-radius:99px;animation:fill 1.8s ease forwards}
+@keyframes fill{to{width:100%}}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--navy)}
+::-webkit-scrollbar-thumb{background:var(--azure);border-radius:99px}
+
+/* ============================================================
+   HEADER / NAV
+   ============================================================ */
+header{position:fixed;top:0;left:0;right:0;z-index:900;transition:background .4s,box-shadow .4s}
+header.scrolled{background:rgba(10,22,40,.95);backdrop-filter:blur(16px);box-shadow:0 2px 24px rgba(0,0,0,.3)}
+nav{max-width:1280px;margin:auto;padding:0 24px;height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav-logo{display:flex;align-items:center;gap:12px}
+.nav-logo-icon{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--azure),var(--gold));display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#fff;flex-shrink:0}
+.nav-logo-text{line-height:1.2}
+.nav-logo-text strong{font-size:1rem;font-weight:800;color:var(--white);display:block}
+.nav-logo-text span{font-size:.7rem;color:var(--sky);font-weight:400;letter-spacing:.5px}
+.nav-links{display:flex;align-items:center;gap:6px}
+.nav-links a{color:rgba(255,255,255,.8);font-size:.9rem;font-weight:500;padding:8px 14px;border-radius:8px;transition:var(--transition)}
+.nav-links a:hover{background:var(--glass-b);color:#fff}
+.nav-cta{background:linear-gradient(135deg,var(--azure),#0047cc);color:#fff!important;padding:9px 20px!important;border-radius:10px!important;font-weight:600!important;box-shadow:0 4px 16px rgba(30,107,255,.4)}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(30,107,255,.5)!important}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;padding:8px;cursor:pointer}
+.nav-hamburger span{width:24px;height:2px;background:#fff;border-radius:2px;transition:.3s}
+.nav-hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.nav-hamburger.open span:nth-child(2){opacity:0}
+.nav-hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.mobile-menu{display:none;position:fixed;top:72px;left:0;right:0;background:rgba(10,22,40,.97);backdrop-filter:blur(16px);padding:20px 24px;border-top:1px solid rgba(255,255,255,.1)}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;color:#fff;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);font-weight:500;font-size:1rem}
+
+/* ============================================================
+   STICKY WHATSAPP
+   ============================================================ */
+.sticky-wa{position:fixed;bottom:28px;right:24px;z-index:800;display:flex;align-items:center;gap:10px;background:#25d366;color:#fff;padding:12px 20px 12px 16px;border-radius:50px;box-shadow:0 6px 28px rgba(37,211,102,.5);font-weight:700;font-size:.9rem;transition:var(--transition);animation:pulse-wa 2.5s infinite}
+.sticky-wa:hover{transform:scale(1.06)}
+.sticky-wa i{font-size:1.3rem}
+@keyframes pulse-wa{0%,100%{box-shadow:0 6px 28px rgba(37,211,102,.5)}50%{box-shadow:0 6px 40px rgba(37,211,102,.8)}}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{min-height:100vh;background:linear-gradient(135deg,var(--navy) 0%,#0d2147 50%,#0a1628 100%);position:relative;overflow:hidden;display:flex;align-items:center}
+.hero-bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(30,107,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(30,107,255,.08) 1px,transparent 1px);background-size:60px 60px;animation:grid-drift 20s linear infinite}
+@keyframes grid-drift{from{background-position:0 0}to{background-position:60px 60px}}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
+.hero-orb-1{width:500px;height:500px;background:radial-gradient(circle,rgba(30,107,255,.25),transparent);top:-120px;right:-100px;animation:float 8s ease-in-out infinite}
+.hero-orb-2{width:350px;height:350px;background:radial-gradient(circle,rgba(212,160,23,.18),transparent);bottom:-80px;left:-60px;animation:float 10s ease-in-out infinite reverse}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-30px)}}
+.hero-inner{max-width:1280px;margin:auto;padding:0 24px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:64px;padding-top:80px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(212,160,23,.15);border:1px solid rgba(212,160,23,.35);color:var(--gold-lt);padding:7px 16px;border-radius:50px;font-size:.8rem;font-weight:600;letter-spacing:.5px;margin-bottom:20px}
+.hero-badge i{font-size:.75rem}
+h1.hero-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:800;color:#fff;line-height:1.15;margin-bottom:12px}
+h1.hero-title span{background:linear-gradient(90deg,var(--azure),var(--gold-lt));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:clamp(.95rem,1.8vw,1.15rem);color:rgba(255,255,255,.7);line-height:1.7;margin-bottom:32px;max-width:520px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,var(--azure),#0047cc);color:#fff;padding:14px 28px;border-radius:12px;font-weight:700;font-size:.95rem;box-shadow:0 6px 24px rgba(30,107,255,.4);transition:var(--transition)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(30,107,255,.5)}
+.btn-wa{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,#25d366,#128c3e);color:#fff;padding:14px 28px;border-radius:12px;font-weight:700;font-size:.95rem;box-shadow:0 6px 24px rgba(37,211,102,.4);transition:var(--transition)}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(37,211,102,.5)}
+.hero-stats{display:flex;gap:24px;margin-top:40px}
+.hero-stat{text-align:center}
+.hero-stat strong{display:block;font-size:1.6rem;font-weight:800;color:#fff;line-height:1}
+.hero-stat span{font-size:.75rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.5px}
+.hero-stat-divider{width:1px;background:rgba(255,255,255,.15);flex-shrink:0}
+/* Hero visual card */
+.hero-card{background:var(--glass);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(20px);border-radius:24px;padding:32px;position:relative;overflow:hidden}
+.hero-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(30,107,255,.1),transparent);pointer-events:none}
+.hero-card-header{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.hc-icon{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--azure),#0047cc);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem}
+.hc-title{color:#fff;font-weight:700;font-size:1.1rem}
+.hc-sub{color:rgba(255,255,255,.5);font-size:.8rem}
+.hero-service-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hero-service-item{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border-radius:10px;padding:10px 12px;color:rgba(255,255,255,.8);font-size:.82rem;font-weight:500;transition:.25s}
+.hero-service-item:hover{background:rgba(30,107,255,.2)}
+.hero-service-item i{color:var(--gold);font-size:.8rem;flex-shrink:0}
+.hero-card-footer{margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:space-between}
+.hero-online-badge{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,.7);font-size:.8rem}
+.online-dot{width:8px;height:8px;border-radius:50%;background:#4cff91;box-shadow:0 0 8px #4cff91;animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ============================================================
+   SECTION SHARED
+   ============================================================ */
+section{padding:96px 0}
+.container{max-width:1280px;margin:auto;padding:0 24px}
+.section-tag{display:inline-flex;align-items:center;gap:7px;background:rgba(30,107,255,.1);border:1px solid rgba(30,107,255,.25);color:var(--azure);padding:6px 16px;border-radius:50px;font-size:.78rem;font-weight:700;letter-spacing:.5px;margin-bottom:14px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;color:var(--navy);line-height:1.2;margin-bottom:12px}
+.section-title span{color:var(--azure)}
+.section-desc{color:var(--muted);font-size:1rem;line-height:1.7;max-width:580px}
+.section-header{margin-bottom:56px}
+.section-header.center{text-align:center}
+.section-header.center .section-desc{margin:0 auto}
+
+/* ============================================================
+   MARQUEE STRIP
+   ============================================================ */
+.marquee-strip{background:linear-gradient(135deg,var(--navy),var(--blue));overflow:hidden;padding:14px 0;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
+.marquee-inner{display:flex;gap:0;animation:marquee 28s linear infinite;width:max-content}
+.marquee-inner:hover{animation-play-state:paused}
+.marquee-item{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.8);font-size:.85rem;font-weight:500;padding:0 32px;white-space:nowrap;border-right:1px solid rgba(255,255,255,.12)}
+.marquee-item i{color:var(--gold)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ============================================================
+   SERVICES
+   ============================================================ */
+.services-section{background:#f0f4ff}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.service-card{background:#fff;border-radius:18px;padding:28px 22px;position:relative;overflow:hidden;cursor:pointer;transition:var(--transition);border:1.5px solid transparent;box-shadow:0 2px 16px rgba(0,0,0,.06)}
+.service-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(30,107,255,.03),rgba(212,160,23,.03));opacity:0;transition:var(--transition)}
+.service-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--azure),var(--gold));transform:scaleX(0);transform-origin:left;transition:var(--transition)}
+.service-card:hover{transform:translateY(-6px);border-color:rgba(30,107,255,.2);box-shadow:0 16px 48px rgba(30,107,255,.14)}
+.service-card:hover::before{opacity:1}
+.service-card:hover::after{transform:scaleX(1)}
+.service-card:active{transform:translateY(-2px) scale(.98)}
+.sc-icon{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,rgba(30,107,255,.12),rgba(30,107,255,.06));display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:var(--azure);margin-bottom:16px;transition:var(--transition)}
+.service-card:hover .sc-icon{background:linear-gradient(135deg,var(--azure),#0047cc);color:#fff;transform:scale(1.08)}
+.sc-name{font-weight:700;font-size:.95rem;color:var(--navy);margin-bottom:6px}
+.sc-desc{font-size:.78rem;color:var(--muted);line-height:1.5;margin-bottom:16px}
+.sc-btn{display:inline-flex;align-items:center;gap:6px;background:#f0f4ff;color:var(--azure);font-size:.78rem;font-weight:600;padding:7px 14px;border-radius:8px;transition:var(--transition)}
+.service-card:hover .sc-btn{background:var(--azure);color:#fff}
+.sc-badge{position:absolute;top:16px;right:16px;background:rgba(212,160,23,.12);color:var(--gold);font-size:.65rem;font-weight:700;padding:3px 8px;border-radius:50px;text-transform:uppercase;letter-spacing:.5px}
+
+/* ============================================================
+   WHY CHOOSE US
+   ============================================================ */
+.why-section{background:linear-gradient(135deg,var(--navy),#0d2147)}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.why-features{display:flex;flex-direction:column;gap:20px}
+.why-feature{display:flex;gap:18px;align-items:flex-start;background:var(--glass);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:22px;transition:var(--transition);cursor:default}
+.why-feature:hover{background:rgba(255,255,255,.12);transform:translateX(6px)}
+.wf-icon{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--azure),#0047cc);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.2rem;flex-shrink:0}
+.wf-text strong{display:block;color:#fff;font-size:.95rem;font-weight:700;margin-bottom:4px}
+.wf-text p{color:rgba(255,255,255,.6);font-size:.82rem;line-height:1.6}
+.why-visual{position:relative}
+.why-card-big{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:36px;backdrop-filter:blur(20px)}
+.why-card-big .section-tag{background:rgba(212,160,23,.15);border-color:rgba(212,160,23,.35);color:var(--gold-lt)}
+.why-card-big .section-title{color:#fff}
+.why-card-big .section-desc{color:rgba(255,255,255,.6)}
+.why-numbers{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.why-num{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:20px;text-align:center}
+.why-num strong{font-size:2rem;font-weight:800;color:var(--gold-lt);display:block;line-height:1}
+.why-num span{font-size:.75rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.5px}
+
+/* ============================================================
+   TESTIMONIALS
+   ============================================================ */
+.reviews-section{background:var(--off)}
+.reviews-track{overflow:hidden;position:relative}
+.reviews-track::before,.reviews-track::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none}
+.reviews-track::before{left:0;background:linear-gradient(90deg,var(--off),transparent)}
+.reviews-track::after{right:0;background:linear-gradient(-90deg,var(--off),transparent)}
+.reviews-inner{display:flex;gap:24px;animation:slide-reviews 28s linear infinite;width:max-content}
+.reviews-inner:hover{animation-play-state:paused}
+@keyframes slide-reviews{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.review-card{width:320px;flex-shrink:0;background:#fff;border-radius:20px;padding:28px;box-shadow:0 4px 24px rgba(0,0,0,.07);border:1.5px solid #e8edf7}
+.rc-stars{color:var(--gold);font-size:.9rem;margin-bottom:14px;display:flex;gap:3px}
+.rc-text{font-size:.9rem;color:var(--muted);line-height:1.7;margin-bottom:18px;font-style:italic}
+.rc-author{display:flex;align-items:center;gap:12px}
+.rc-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;color:#fff;flex-shrink:0}
+.rc-name{font-weight:700;font-size:.88rem;color:var(--navy)}
+.rc-loc{font-size:.75rem;color:var(--muted)}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact-section{background:#fff}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.contact-info{display:flex;flex-direction:column;gap:18px}
+.ci-item{display:flex;gap:16px;align-items:flex-start;padding:20px;background:var(--off);border-radius:14px;border:1.5px solid #e8edf7;transition:var(--transition)}
+.ci-item:hover{border-color:rgba(30,107,255,.3);box-shadow:0 4px 20px rgba(30,107,255,.08)}
+.ci-icon{width:44px;height:44px;border-radius:11px;background:linear-gradient(135deg,var(--azure),#0047cc);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem;flex-shrink:0}
+.ci-label{font-size:.75rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.ci-value{font-weight:700;color:var(--navy);font-size:.95rem}
+.ci-value a{color:var(--azure);transition:.2s}
+.ci-value a:hover{color:#0047cc}
+.map-container{border-radius:20px;overflow:hidden;height:360px;box-shadow:var(--shadow);border:2px solid #e8edf7}
+.map-container iframe{width:100%;height:100%;border:0}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{background:var(--navy);padding:64px 0 0}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-brand-logo{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.footer-brand-logo .fbl-icon{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--azure),var(--gold));display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#fff}
+.footer-brand-logo strong{color:#fff;font-size:1rem;font-weight:800}
+.footer-desc{color:rgba(255,255,255,.5);font-size:.85rem;line-height:1.7;margin-bottom:22px}
+.footer-socials{display:flex;gap:10px}
+.fsoc{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.7);font-size:.9rem;transition:.3s}
+.fsoc:hover{background:var(--azure);color:#fff;transform:translateY(-3px)}
+.footer-heading{color:#fff;font-weight:700;font-size:.9rem;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.1)}
+.footer-links{display:flex;flex-direction:column;gap:10px}
+.footer-links a{color:rgba(255,255,255,.5);font-size:.85rem;transition:.2s;display:flex;align-items:center;gap:6px}
+.footer-links a:hover{color:var(--sky)}
+.footer-links a i{font-size:.65rem;color:var(--azure)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding:22px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer-bottom p{color:rgba(255,255,255,.4);font-size:.8rem}
+.footer-bottom span{color:var(--gold)}
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.reveal-left{opacity:0;transform:translateX(-32px);transition:opacity .7s ease,transform .7s ease}
+.reveal-left.visible{opacity:1;transform:none}
+.reveal-right{opacity:0;transform:translateX(32px);transition:opacity .7s ease,transform .7s ease}
+.reveal-right.visible{opacity:1;transform:none}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:40px;padding-top:100px;text-align:center}
+  .hero-btns{justify-content:center}
+  .hero-stats{justify-content:center}
+  .why-grid{grid-template-columns:1fr;gap:40px}
+  .contact-grid{grid-template-columns:1fr;gap:32px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:36px}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .nav-hamburger{display:flex}
+  section{padding:64px 0}
+  .hero-card{display:none}
+  .hero-service-list{grid-template-columns:1fr}
+  .services-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+  .service-card{padding:20px 16px}
+  .why-numbers{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr;gap:28px}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .sticky-wa span{display:none}
+  .sticky-wa{padding:14px}
+}
+@media(max-width:480px){
+  .hero-stats{flex-direction:column;gap:16px}
+  .hero-stat-divider{width:60px;height:1px}
+  .services-grid{grid-template-columns:1fr 1fr;gap:12px}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">D<span>E</span>SK</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- STICKY WHATSAPP -->
+<a href="https://wa.me/919834143691?text=Hello%20Durgesh%20E%20Seva%20Kendra%2C%20I%20need%20information%20about%20your%20services." target="_blank" class="sticky-wa" aria-label="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+  <span>Chat on WhatsApp</span>
+</a>
+
+<!-- HEADER -->
+<header id="header">
+  <nav>
+    <div class="nav-logo">
+      <div class="nav-logo-icon"><i class="fas fa-landmark"></i></div>
+      <div class="nav-logo-text">
+        <strong>Durgesh E Seva Kendra</strong>
+        <span>Ambad, Nashik · Digital Services</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+      <a href="tel:7620194115" class="nav-cta"><i class="fas fa-phone"></i> Call Now</a>
+    </div>
+    <div class="nav-hamburger" id="hamburger" aria-label="Menu" role="button" tabindex="0">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home" onclick="closeMobile()">Home</a>
+    <a href="#services" onclick="closeMobile()">Services</a>
+    <a href="#about" onclick="closeMobile()">About Us</a>
+    <a href="#contact" onclick="closeMobile()">Contact</a>
+    <a href="tel:7620194115"><i class="fas fa-phone"></i> Call: 7620194115</a>
+    <a href="https://wa.me/919834143691" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-inner container">
+    <div>
+      <div class="hero-badge"><i class="fas fa-shield-halved"></i> Trusted Digital Services · Ambad, Nashik</div>
+      <h1 class="hero-title">Durgesh<br><span>E Seva Kendra</span></h1>
+      <p class="hero-sub">All Government, Online & Digital Services Under One Roof. Fast, Secure & Affordable service for every citizen.</p>
+      <div class="hero-btns">
+        <a href="https://wa.me/919834143691?text=Hello%20Durgesh%20E%20Seva%20Kendra%2C%20I%20need%20information%20about%20your%20services." target="_blank" class="btn-wa"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+        <a href="tel:7620194115" class="btn-primary"><i class="fas fa-phone"></i> Call Now</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong>25+</strong><span>Services</span></div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat"><strong>5K+</strong><span>Customers</span></div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat"><strong>100%</strong><span>Trusted</span></div>
+      </div>
+    </div>
+    <div class="hero-card" aria-hidden="true">
+      <div class="hero-card-header">
+        <div class="hc-icon"><i class="fas fa-building-columns"></i></div>
+        <div>
+          <div class="hc-title">Digital Service Center</div>
+          <div class="hc-sub">All-in-one citizen services</div>
+        </div>
+      </div>
+      <div class="hero-service-list">
+        <div class="hero-service-item"><i class="fas fa-id-card"></i> Aadhaar Services</div>
+        <div class="hero-service-item"><i class="fas fa-file-invoice"></i> PAN Card</div>
+        <div class="hero-service-item"><i class="fas fa-car"></i> Driving Licence</div>
+        <div class="hero-service-item"><i class="fas fa-certificate"></i> Certificates</div>
+        <div class="hero-service-item"><i class="fas fa-passport"></i> Passport Help</div>
+        <div class="hero-service-item"><i class="fas fa-train"></i> Ticket Booking</div>
+        <div class="hero-service-item"><i class="fas fa-landmark"></i> Govt Forms</div>
+        <div class="hero-service-item"><i class="fas fa-piggy-bank"></i> Banking</div>
+      </div>
+      <div class="hero-card-footer">
+        <div class="hero-online-badge"><div class="online-dot"></div> Services Open Now</div>
+        <div style="color:rgba(255,255,255,.5);font-size:.75rem"><i class="fas fa-map-marker-alt"></i> Ambad, Nashik</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner" id="marqueeInner">
+    <div class="marquee-item"><i class="fas fa-id-card"></i> Aadhaar Services</div>
+    <div class="marquee-item"><i class="fas fa-file-invoice"></i> PAN Card</div>
+    <div class="marquee-item"><i class="fas fa-car"></i> Driving Licence</div>
+    <div class="marquee-item"><i class="fas fa-certificate"></i> Income Certificate</div>
+    <div class="marquee-item"><i class="fas fa-passport"></i> Passport Assistance</div>
+    <div class="marquee-item"><i class="fas fa-train"></i> Railway Tickets</div>
+    <div class="marquee-item"><i class="fas fa-plane"></i> Flight Booking</div>
+    <div class="marquee-item"><i class="fas fa-vote-yea"></i> Voter ID</div>
+    <div class="marquee-item"><i class="fas fa-tractor"></i> PM Kisan</div>
+    <div class="marquee-item"><i class="fas fa-shield-heart"></i> Ayushman Card</div>
+    <div class="marquee-item"><i class="fas fa-graduation-cap"></i> Scholarship Forms</div>
+    <div class="marquee-item"><i class="fas fa-piggy-bank"></i> Banking Services</div>
+    <!-- duplicate for seamless loop -->
+    <div class="marquee-item"><i class="fas fa-id-card"></i> Aadhaar Services</div>
+    <div class="marquee-item"><i class="fas fa-file-invoice"></i> PAN Card</div>
+    <div class="marquee-item"><i class="fas fa-car"></i> Driving Licence</div>
+    <div class="marquee-item"><i class="fas fa-certificate"></i> Income Certificate</div>
+    <div class="marquee-item"><i class="fas fa-passport"></i> Passport Assistance</div>
+    <div class="marquee-item"><i class="fas fa-train"></i> Railway Tickets</div>
+    <div class="marquee-item"><i class="fas fa-plane"></i> Flight Booking</div>
+    <div class="marquee-item"><i class="fas fa-vote-yea"></i> Voter ID</div>
+    <div class="marquee-item"><i class="fas fa-tractor"></i> PM Kisan</div>
+    <div class="marquee-item"><i class="fas fa-shield-heart"></i> Ayushman Card</div>
+    <div class="marquee-item"><i class="fas fa-graduation-cap"></i> Scholarship Forms</div>
+    <div class="marquee-item"><i class="fas fa-piggy-bank"></i> Banking Services</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="container">
+    <div class="section-header center reveal">
+      <div class="section-tag"><i class="fas fa-grid-2"></i> Our Services</div>
+      <h2 class="section-title">Complete <span>Digital Services</span></h2>
+      <p class="section-desc">From government certificates to travel booking — everything you need at one trusted center in Ambad, Nashik.</p>
+    </div>
+    <div class="services-grid" id="servicesGrid">
+      <!-- Cards injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why-section" id="about">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-features reveal-left">
+        <div class="section-tag" style="background:rgba(212,160,23,.15);border-color:rgba(212,160,23,.35);color:var(--gold-lt)"><i class="fas fa-star"></i> Why Choose Us</div>
+        <h2 class="section-title" style="color:#fff">Why Thousands Choose <span style="color:var(--gold-lt)">Durgesh E Seva</span></h2>
+        <div class="why-feature">
+          <div class="wf-icon"><i class="fas fa-bolt"></i></div>
+          <div class="wf-text"><strong>Fast Service</strong><p>Quick turnaround on all applications and documentation. No unnecessary delays.</p></div>
+        </div>
+        <div class="why-feature">
+          <div class="wf-icon"><i class="fas fa-shield-check"></i></div>
+          <div class="wf-text"><strong>Trusted Support</strong><p>Years of experience helping citizens of Ambad and Nashik navigate government services.</p></div>
+        </div>
+        <div class="why-feature">
+          <div class="wf-icon"><i class="fas fa-lock"></i></div>
+          <div class="wf-text"><strong>Secure Process</strong><p>Your documents and personal data are handled with absolute confidentiality and care.</p></div>
+        </div>
+        <div class="why-feature">
+          <div class="wf-icon"><i class="fas fa-tags"></i></div>
+          <div class="wf-text"><strong>Affordable Charges</strong><p>Transparent, lowest possible service fees with no hidden costs — ever.</p></div>
+        </div>
+        <div class="why-feature">
+          <div class="wf-icon"><i class="fas fa-user-tie"></i></div>
+          <div class="wf-text"><strong>Expert Guidance</strong><p>Our trained staff guides you step by step through every government process.</p></div>
+        </div>
+      </div>
+      <div class="why-visual reveal-right">
+        <div class="why-card-big">
+          <div class="section-tag" style="background:rgba(212,160,23,.15);border-color:rgba(212,160,23,.35);color:var(--gold-lt)"><i class="fas fa-store"></i> About Us</div>
+          <h3 class="section-title" style="color:#fff;font-size:1.8rem">Durgesh E Seva Kendra</h3>
+          <p class="section-desc" style="color:rgba(255,255,255,.65)">We are Ambad's premier digital service center, dedicated to making government and online services accessible to every citizen. Whether you need an Aadhaar update, a birth certificate, a railway ticket, or insurance — our expert team handles it all under one roof with speed, accuracy, and respect for your time.</p>
+          <div class="why-numbers">
+            <div class="why-num"><strong>5000+</strong><span>Customers Served</span></div>
+            <div class="why-num"><strong>25+</strong><span>Services Offered</span></div>
+            <div class="why-num"><strong>5★</strong><span>Average Rating</span></div>
+            <div class="why-num"><strong>100%</strong><span>Satisfaction</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section">
+  <div class="container">
+    <div class="section-header center reveal">
+      <div class="section-tag"><i class="fas fa-star"></i> Customer Reviews</div>
+      <h2 class="section-title">What Our <span>Customers Say</span></h2>
+      <p class="section-desc">Thousands of satisfied citizens trust Durgesh E Seva Kendra for their digital service needs.</p>
+    </div>
+  </div>
+  <div class="reviews-track">
+    <div class="reviews-inner" id="reviewsInner">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="section-header center reveal">
+      <div class="section-tag"><i class="fas fa-map-marker-alt"></i> Contact Us</div>
+      <h2 class="section-title">Visit or <span>Get in Touch</span></h2>
+      <p class="section-desc">We are located in Ambad, Nashik. Walk in anytime or reach us on WhatsApp instantly.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal-left">
+        <div class="ci-item">
+          <div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div>
+            <div class="ci-label">Our Address</div>
+            <div class="ci-value">Ambad, Nashik, Maharashtra, India</div>
+          </div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-icon"><i class="fas fa-phone"></i></div>
+          <div>
+            <div class="ci-label">Call Us</div>
+            <div class="ci-value"><a href="tel:7620194115">+91 76201 94115</a></div>
+          </div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-icon"><i class="fab fa-whatsapp"></i></div>
+          <div>
+            <div class="ci-label">WhatsApp</div>
+            <div class="ci-value"><a href="https://wa.me/919834143691" target="_blank">+91 98341 43691</a></div>
+          </div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-icon"><i class="fas fa-envelope"></i></div>
+          <div>
+            <div class="ci-label">Email Address</div>
+            <div class="ci-value"><a href="mailto:durgeshkadam25@gmail.com">durgeshkadam25@gmail.com</a></div>
+          </div>
+        </div>
+        <a href="https://wa.me/919834143691?text=Hello%20Durgesh%20E%20Seva%20Kendra%2C%20I%20need%20information%20about%20your%20services." target="_blank" class="btn-wa" style="margin-top:8px;justify-content:center">
+          <i class="fab fa-whatsapp"></i> Chat on WhatsApp Now
+        </a>
+      </div>
+      <div class="map-container reveal-right">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15060.04!2d73.78!3d19.97!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bddebf1e4c9b01f%3A0x88c73f4e3fc5c2b0!2sAmbad%2C%20Nashik%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Durgesh E Seva Kendra Location - Ambad, Nashik"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-logo">
+          <div class="fbl-icon"><i class="fas fa-landmark"></i></div>
+          <strong>Durgesh E Seva Kendra</strong>
+        </div>
+        <p class="footer-desc">Your trusted digital service center in Ambad, Nashik. Government certificates, online services, travel booking & more — all under one roof.</p>
+        <div class="footer-socials">
+          <a href="https://wa.me/919834143691" target="_blank" class="fsoc" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="mailto:durgeshkadam25@gmail.com" class="fsoc" aria-label="Email"><i class="fas fa-envelope"></i></a>
+          <a href="tel:7620194115" class="fsoc" aria-label="Phone"><i class="fas fa-phone"></i></a>
+          <a href="#" class="fsoc" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="fsoc" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Quick Links</div>
+        <div class="footer-links">
+          <a href="#home"><i class="fas fa-chevron-right"></i> Home</a>
+          <a href="#services"><i class="fas fa-chevron-right"></i> Services</a>
+          <a href="#about"><i class="fas fa-chevron-right"></i> About Us</a>
+          <a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a>
+          <a href="https://wa.me/919834143691" target="_blank"><i class="fas fa-chevron-right"></i> WhatsApp Chat</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Top Services</div>
+        <div class="footer-links">
+          <a href="#services"><i class="fas fa-chevron-right"></i> Aadhaar Services</a>
+          <a href="#services"><i class="fas fa-chevron-right"></i> PAN Card</a>
+          <a href="#services"><i class="fas fa-chevron-right"></i> Driving Licence</a>
+          <a href="#services"><i class="fas fa-chevron-right"></i> Income Certificate</a>
+          <a href="#services"><i class="fas fa-chevron-right"></i> Passport Assistance</a>
+          <a href="#services"><i class="fas fa-chevron-right"></i> Railway Tickets</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Copyright © 2024 <span>Durgesh E Seva Kendra</span>. All Rights Reserved.</p>
+      <p style="color:rgba(255,255,255,.35);font-size:.75rem">Ambad, Nashik, Maharashtra, India</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---- DATA ---- */
+const SERVICES = [
+  {icon:'fas fa-id-card',name:'Aadhaar Services',desc:'New Aadhaar, update address, mobile linking & corrections.',badge:'Govt'},
+  {icon:'fas fa-file-invoice',name:'PAN Card Services',desc:'New PAN application, correction & reprint assistance.',badge:'Govt'},
+  {icon:'fas fa-car-side',name:'Learning Licence',desc:'Apply for learner\'s licence online with expert guidance.',badge:'RTO'},
+  {icon:'fas fa-car',name:'Driving Licence',desc:'Full driving licence application, renewal & smart card.',badge:'RTO'},
+  {icon:'fas fa-truck',name:'Vehicle Registration',desc:'New vehicle RC, transfer, NOC & address change.',badge:'RTO'},
+  {icon:'fas fa-shield-halved',name:'Police Verification',desc:'Character/antecedent verification for jobs & passport.',badge:'Police'},
+  {icon:'fas fa-coins',name:'Income Certificate',desc:'Online income certificate application & delivery.',badge:'Govt'},
+  {icon:'fas fa-home',name:'Domicile Certificate',desc:'Domicile/residence certificate for Maharashtra residents.',badge:'Govt'},
+  {icon:'fas fa-baby',name:'Birth Certificate',desc:'Birth certificate application, correction & extract.',badge:'Govt'},
+  {icon:'fas fa-users',name:'Caste Certificate',desc:'SC/ST/OBC/NT caste certificate application support.',badge:'Govt'},
+  {icon:'fas fa-passport',name:'Passport Assistance',desc:'Fresh passport & renewal documentation support.',badge:'MEA'},
+  {icon:'fas fa-file-pen',name:'Govt Form Filling',desc:'All Maharashtra & Central government form filling.',badge:'Govt'},
+  {icon:'fas fa-laptop',name:'Online Exam Forms',desc:'UPSC, MPSC, SSC, railway & bank exam applications.',badge:'Exam'},
+  {icon:'fas fa-graduation-cap',name:'Scholarship Forms',desc:'State & central scholarship scheme application help.',badge:'Edu'},
+  {icon:'fas fa-tractor',name:'PM Kisan Services',desc:'PM Kisan registration, KYC update & status check.',badge:'PM'},
+  {icon:'fas fa-shield-heart',name:'Ayushman Card',desc:'Ayushman Bharat PMJAY card application & update.',badge:'Health'},
+  {icon:'fas fa-vote-yea',name:'Voter ID Services',desc:'New voter ID, correction, address change & download.',badge:'ECI'},
+  {icon:'fas fa-briefcase',name:'Job Application',desc:'Government & private job application form filling.',badge:'Job'},
+  {icon:'fas fa-train',name:'Railway Tickets',desc:'IRCTC train ticket booking, Tatkal & cancellation.',badge:'IRCTC'},
+  {icon:'fas fa-bus',name:'Bus Ticket Booking',desc:'MSRTC & private bus ticket booking online.',badge:'Travel'},
+  {icon:'fas fa-plane',name:'Flight Tickets',desc:'Domestic & international flight booking services.',badge:'Travel'},
+  {icon:'fas fa-umbrella',name:'Insurance Services',desc:'Life, health, vehicle & crop insurance support.',badge:'Fin'},
+  {icon:'fas fa-bolt',name:'Bill Payments',desc:'Electricity, gas, water, broadband & mobile recharge.',badge:'Bills'},
+  {icon:'fas fa-piggy-bank',name:'Banking Services',desc:'Account opening assistance, passbook & banking help.',badge:'Bank'},
+  {icon:'fas fa-globe',name:'All E-Gov Services',desc:'Complete digital governance services for every citizen.',badge:'E-Gov'},
+];
+
+const REVIEWS = [
+  {text:'Very fast service! Got my Aadhaar address updated within an hour. Highly recommended to everyone in Nashik.',name:'Ramesh Shinde',loc:'Ambad, Nashik',color:'#1e6bff'},
+  {text:'Excellent support for PAN card application. Staff is very helpful and the charges are very affordable.',name:'Sunita Patil',loc:'Nashik',color:'#d4a017'},
+  {text:'I got my income certificate and domicile certificate in just 2 days. Great service, very professional!',name:'Sunil Jadhav',loc:'Ambad, Nashik',color:'#00b894'},
+  {text:'Booked my railway tickets here many times. Always smooth and hassle-free. Best e-seva center in Ambad.',name:'Priya Wagh',loc:'Nashik Road',color:'#e17055'},
+  {text:'Got PM Kisan eKYC done quickly. They explained everything step by step. Very trustworthy center.',name:'Balu Gaikwad',loc:'Ambad, Nashik',color:'#6c5ce7'},
+  {text:'Applied for driving licence, they helped with all documents. Got my card in just 3 weeks. Superb!',name:'Ajay More',loc:'Nashik',color:'#fd79a8'},
+  {text:'Scholarship form filled perfectly. My application was accepted in first attempt. Thank you so much!',name:'Kavita Deshpande',loc:'Ambad',color:'#00cec9'},
+  {text:'Best place in Ambad for government services. Fast, honest and very reliable. 5 stars without doubt!',name:'Dnyaneshwar Kulkarni',loc:'Nashik',color:'#e84393'},
+];
+
+/* ---- BUILD SERVICES ---- */
+const grid = document.getElementById('servicesGrid');
+SERVICES.forEach(s => {
+  const card = document.createElement('div');
+  card.className = 'service-card reveal';
+  card.innerHTML = `
+    <div class="sc-badge">${s.badge}</div>
+    <div class="sc-icon"><i class="${s.icon}"></i></div>
+    <div class="sc-name">${s.name}</div>
+    <div class="sc-desc">${s.desc}</div>
+    <div class="sc-btn"><i class="fab fa-whatsapp"></i> Enquire Now</div>
+  `;
+  card.addEventListener('click', () => {
+    const msg = encodeURIComponent(`Hello Durgesh E Seva Kendra, I need information about ${s.name}.`);
+    window.open(`https://wa.me/919834143691?text=${msg}`, '_blank');
+  });
+  grid.appendChild(card);
+});
+
+/* ---- BUILD REVIEWS ---- */
+const ri = document.getElementById('reviewsInner');
+const allR = [...REVIEWS,...REVIEWS]; // duplicate for loop
+allR.forEach(r => {
+  const card = document.createElement('div');
+  card.className = 'review-card';
+  card.innerHTML = `
+    <div class="rc-stars">
+      ${'<i class="fas fa-star"></i>'.repeat(5)}
+    </div>
+    <div class="rc-text">"${r.text}"</div>
+    <div class="rc-author">
+      <div class="rc-avatar" style="background:${r.color}">${r.name.charAt(0)}</div>
+      <div>
+        <div class="rc-name">${r.name}</div>
+        <div class="rc-loc"><i class="fas fa-map-marker-alt" style="font-size:.65rem;color:#aaa"></i> ${r.loc}</div>
+      </div>
+    </div>
+  `;
+  ri.appendChild(card);
+});
+
+/* ---- LOADER ---- */
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('hide'), 1800);
+});
+
+/* ---- HEADER SCROLL ---- */
+window.addEventListener('scroll', () => {
+  document.getElementById('header').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+/* ---- HAMBURGER ---- */
+const ham = document.getElementById('hamburger');
+const mob = document.getElementById('mobileMenu');
+ham.addEventListener('click', () => {
+  ham.classList.toggle('open');
+  mob.classList.toggle('open');
+});
+function closeMobile(){ham.classList.remove('open');mob.classList.remove('open');}
+ham.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' ') ham.click(); });
+
+/* ---- SCROLL REVEAL ---- */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold: 0.12});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el => {
+  observer.observe(el);
+});
+
+/* ---- STAGGER service cards ---- */
+const cardObserver = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if(e.isIntersecting){
+      setTimeout(() => e.target.classList.add('visible'), (i % 8) * 60);
+    }
+  });
+},{threshold:0.08});
+document.querySelectorAll('.service-card').forEach(c => cardObserver.observe(c));
+</script>
+</body>
+</html>
